@@ -1,0 +1,109 @@
+<div class="theme-toggle">
+  <button (click)="toggleDarkMode()" class="btn-theme">
+    {{ isDarkMode ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي' }}
+  </button>
+</div>
+
+<div class="container">
+  
+  <div class="input-section animate__animated animate__fadeInDown">
+    <h4>لوحة التحكم في البيانات 📝</h4>
+    
+    <p class="section-subtitle">تحديث إحصائيات الكروت الحالية:</p>
+    <div class="input-container-wrapper">
+      <div class="input-field-group">
+        <label class="field-label">تعداد المشاريع الكلي</label>
+        <input type="number" [(ngModel)]="newProjects" class="form-control" placeholder="العدد الجديد...">
+      </div>
+      <div class="field-divider"></div>
+      <div class="input-field-group">
+        <label class="field-label">إجمالي الساعات الكلي</label>
+        <input type="text" [(ngModel)]="newHours" class="form-control" placeholder="مثلاً: 160h">
+      </div>
+      <button (click)="updateStats()" class="btn-update" style="margin-top: 25px; flex: 0.5;">تحديث الأرقام</button>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 25px 0;">
+
+    <p class="section-subtitle">إضافة عملية جديدة للسجل:</p>
+    <div class="input-container-wrapper" style="flex-wrap: wrap;">
+      <div class="input-field-group" style="min-width: 200px;">
+        <label class="field-label">اسم المهمة</label>
+        <input type="text" [(ngModel)]="newTaskName" class="form-control" placeholder="مثلاً: تحليل SPSS لعميل">
+      </div>
+      <div class="field-divider"></div>
+      <div class="input-field-group" style="min-width: 120px;">
+        <label class="field-label">المدة</label>
+        <input type="text" [(ngModel)]="newTaskDuration" class="form-control" placeholder="مثلاً: 3h">
+      </div>
+      <div class="field-divider"></div>
+      <div class="input-field-group" style="min-width: 150px;">
+        <label class="field-label">الحالة</label>
+        <select [(ngModel)]="newTaskStatus" class="form-control">
+          <option value="مكتمل">مكتمل ✅</option>
+          <option value="قيد التنفيذ">قيد التنفيذ ⏳</option>
+        </select>
+      </div>
+    </div>
+    <button (click)="addNewTask()" class="btn-update" style="background: #00b894; margin-top: 15px;">إضافة المهمة للجدول +</button>
+  </div>
+
+  <div class="stats-grid animate__animated animate__fadeIn">
+    <div class="stat-card" *ngFor="let card of cards" [style.border-right]="'5px solid ' + card.color">
+      <div class="card-icon" [style.background-color]="card.color + '22'" [style.color]="card.color">
+        <i class="fa {{ card.icon }}"></i> 
+      </div>
+      <div class="card-info">
+        <h3>{{ card.title }}</h3>
+        <p class="number">{{ card.value }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-wrapper">
+    <div class="chart-container animate__animated animate__fadeInUp">
+      <h3>إحصائيات الأداء 📈</h3>
+      <div class="canvas-holder">
+        <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="selectedChartType"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="activity-section animate__animated animate__fadeInUp">
+    <div class="activity-card">
+      <h3>آخر العمليات المنفذة</h3>
+      <div class="table-responsive">
+        <table class="activity-table">
+          <thead>
+            <tr>
+              <th>المهمة / المشروع</th>
+              <th>التاريخ</th>
+              <th>المدة</th>
+              <th>الحالة</th>
+              <th>إجراءات</th> 
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of activities; let i = index">
+              <td>{{ item.task }}</td>
+              <td>{{ item.date }}</td>
+              <td>{{ item.duration }}</td>
+              <td>
+                <span [ngClass]="item.status === 'مكتمل' ? 'status-done' : 'status-pending'">
+                  {{ item.status }}
+                </span>
+              </td>
+              <td>
+                <button (click)="deleteActivity(i)" class="btn-delete"><i class="fa fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr *ngIf="activities.length === 0">
+              <td colspan="5" style="text-align: center; padding: 20px; opacity: 0.5;">لا توجد عمليات مسجلة بعد. ابدأي بإضافة أول مهمة!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
